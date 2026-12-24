@@ -5,6 +5,36 @@
 #include "crypt_functions.c"
 #include "keysched.c"
 
+void aes_state_encrypt(state curr_state, state_column key[], size_t n_keys) {
+  // applies functions
+  for (size_t round = 0; round < n_keys; round++) {
+    if (0 < round) {
+      sub_bytes(curr_state);
+      shift_rows(curr_state);
+      if (round < n_keys - 1) {
+        mix_columns(curr_state);
+      }
+    }
+
+    add_round_key(curr_state, key, round);
+  }
+}
+void aes_state_decrypt(state curr_state, state_column key[], size_t n_keys) {
+  size_t round = n_keys;
+  while (round--) {
+    if (round < n_keys - 1) {
+      inv_shift_rows(curr_state);
+      inv_sub_bytes(curr_state);
+    }
+
+    add_round_key(curr_state, key, round);
+
+    if (0 < round && round < n_keys - 1) {
+      inv_mix_columns(curr_state);
+    }
+  }
+}
+
 bool aes_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, size_t message_size, uint8_t* destination) {
   if (message_size == 0) return true;
 
@@ -21,19 +51,8 @@ bool aes_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, size_t
     memcpy(current_state, plain + reached_start_state, 
       needs_padding? message_size - reached_start_state : state_bytes);
 
-    // applies functions
-    for (size_t round = 0; round < n_keys; round++) {
-      if (0 < round) {
-        sub_bytes(current_state);
-        shift_rows(current_state);
-        if (round < n_keys - 1) {
-          mix_columns(current_state);
-        }
-      }
+    aes_state_encrypt(current_state, key, n_keys);
 
-      add_round_key(current_state, key, round);
-    }
-  
     memcpy(destination + reached_start_state, current_state, state_bytes);
   }
 
@@ -57,19 +76,7 @@ bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_
   for (size_t reached_start_state = 0; reached_start_state <= message_size; reached_start_state += state_bytes) {
     memcpy(current_state, cipher + reached_start_state, state_bytes);
     
-    size_t round = n_keys;
-    while (round--) {
-      if (round < n_keys - 1) {
-        inv_shift_rows(current_state);
-        inv_sub_bytes(current_state);
-      }
-
-      add_round_key(current_state, key, round);
-
-      if (0 < round && round < n_keys - 1) {
-        inv_mix_columns(current_state);
-      }
-    }
+    aes_state_decrypt(current_state, key, n_keys);
 
     if (reached_start_state < message_size) {
       memcpy(destination + reached_start_state, current_state, state_bytes);
@@ -101,6 +108,31 @@ bool aes192_ecb_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* d
 }
 bool aes256_ecb_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination) {
   return aes_basic_decrypt(cipher, key, aes256_key_total_keys, size, destination);
+}
+
+
+bool aes128_cbc_encrypt(uint8_t* plain, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  if (size == 0) return true;
+
+  aes128_ecb_encrypt(plain, key, size, destination);
+
+  for (size_t i = 0; i < size; i++) {
+    destination[i] ^= i < state_bytes? iv[i] : destination[i - state_bytes];
+  }
+
+  return true;
+}
+
+bool aes128_cbc_decrypt(uint8_t* cipher, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  if (size == 0) return true;
+
+  aes128_ecb_decrypt(cipher, key, size, destination);
+
+  for (size_t i = 0; i < size; i++) {
+    destination[i] ^= i < state_bytes? iv[i] : destination[i - state_bytes];
+  }
+
+  return true;
 }
 
 #endif

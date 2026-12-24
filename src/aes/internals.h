@@ -27,8 +27,11 @@ void inv_mix_word(state_column word);
 void mix_columns(state curr_state);
 void inv_mix_columns(state curr_state);
 
-bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_t message_size, uint8_t* destination);
+void aes_state_encrypt(state curr_state, state_column key[], size_t n_keys);
+void aes_state_decrypt(state curr_state, state_column key[], size_t n_keys);
+
 bool aes_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, size_t message_size, uint8_t* destination);
+bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_t message_size, uint8_t* destination);
 
 
 #endif
