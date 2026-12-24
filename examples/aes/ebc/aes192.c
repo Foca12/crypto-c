@@ -19,8 +19,8 @@ void eval(test* current) {
 
   // calculates cipher and decipher
   expand_key192(current->key);
-  aes192_encrypt(current->plaintext, current->key, sizeof(current->plaintext), cipher);
-  aes192_decrypt(cipher, current->key, sizeof(current->plaintext), decipher);
+  aes192_ecb_encrypt(current->plaintext, current->key, sizeof(current->plaintext), cipher);
+  aes192_ecb_decrypt(cipher, current->key, sizeof(current->plaintext), decipher);
 
   // checks wether they are correct
   assert(memcmp(cipher, current->expected, sizeof(cipher)) == 0);
