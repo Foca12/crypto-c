@@ -33,13 +33,13 @@ void expand_key128(aes128_key key);
 void expand_key192(aes192_key key);
 void expand_key256(aes256_key key);
 
-bool aes128_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination);
-bool aes192_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination);
-bool aes256_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination);
+bool aes128_ecb_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination);
+bool aes192_ecb_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination);
+bool aes256_ecb_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination);
 
-bool aes128_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination);
-bool aes192_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination);
-bool aes256_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination);
+bool aes128_ecb_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination);
+bool aes192_ecb_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination);
+bool aes256_ecb_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination);
 
 
 #endif

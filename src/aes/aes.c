@@ -39,13 +39,13 @@ bool aes_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, size_t
 
   return true;
 }
-bool aes128_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination) {
+bool aes128_ecb_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination) {
   return aes_basic_encrypt(plain, key, aes128_key_total_keys, size, destination);
 }
-bool aes192_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination) {
+bool aes192_ecb_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination) {
   return aes_basic_encrypt(plain, key, aes192_key_total_keys, size, destination);
 }
-bool aes256_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination) {
+bool aes256_ecb_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination) {
   return aes_basic_encrypt(plain, key, aes256_key_total_keys, size, destination);
 }
 
@@ -93,13 +93,13 @@ bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_
   
   return true;
 }
-bool aes128_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination) {
+bool aes128_ecb_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination) {
   return aes_basic_decrypt(cipher, key, aes128_key_total_keys, size, destination);
 }
-bool aes192_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination) {
+bool aes192_ecb_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination) {
   return aes_basic_decrypt(cipher, key, aes192_key_total_keys, size, destination);
 }
-bool aes256_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination) {
+bool aes256_ecb_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination) {
   return aes_basic_decrypt(cipher, key, aes256_key_total_keys, size, destination);
 }
 

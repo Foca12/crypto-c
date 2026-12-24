@@ -41,13 +41,13 @@ void key256_expand(aes256_key key)
 ## Multi-Size AES Encryption and Decryption in ECB Mode
 
 ```c
-bool aes128_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination);
-bool aes192_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination);
-bool aes256_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination);
+bool aes128_ecb_encrypt(uint8_t* plain, aes128_key key, size_t size, uint8_t* destination);
+bool aes192_ecb_encrypt(uint8_t* plain, aes192_key key, size_t size, uint8_t* destination);
+bool aes256_ecb_encrypt(uint8_t* plain, aes256_key key, size_t size, uint8_t* destination);
 
-bool aes128_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination);
-bool aes192_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination);
-bool aes256_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination);
+bool aes128_ecb_decrypt(uint8_t* cipher, aes128_key key, size_t size, uint8_t* destination);
+bool aes192_ecb_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* destination);
+bool aes256_ecb_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination);
 ```
 
 ## Usage
@@ -59,8 +59,8 @@ uint8_t msg[16] = { 1, 2, 3, 4 };
 uint8_t out[16], back[16];
 aes128_key k = {};
 key128_expand(k);
-aes128_encrypt(msg, k, sizeof(msg), out);
-aes128_decrypt(out, k, sizeof(out), back);
+aes128_ecb_encrypt(msg, k, sizeof(msg), out);
+aes128_ecb_decrypt(out, k, sizeof(out), back);
 ```
 
 # How AES Works
