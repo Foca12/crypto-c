@@ -72,15 +72,16 @@ bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_
   if (message_size == 0) return true;
 
   state current_state;
-  // iterates until state of end padding
+  // iterates trough all states
   for (size_t reached_start_state = 0; reached_start_state <= message_size; reached_start_state += state_bytes) {
     memcpy(current_state, cipher + reached_start_state, state_bytes);
     
     aes_state_decrypt(current_state, key, n_keys);
 
-    if (reached_start_state < message_size) {
-      memcpy(destination + reached_start_state, current_state, state_bytes);
-    }
+    // doesn't write padding bytes
+    size_t bytes_to_write = reached_start_state + state_bytes > message_size?
+                            message_size - reached_start_state : state_bytes;
+    memcpy(destination + reached_start_state, current_state, bytes_to_write);
   }
 
 
