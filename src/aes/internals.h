@@ -36,5 +36,7 @@ bool aes_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, size_
 bool aes_cbc_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
 bool aes_cbc_basic_decrypt(uint8_t* cipher, state_column key[], size_t n_keys, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
 
+bool aes_ctr_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, uint8_t iv[state_bytes], size_t message_size, uint8_t* destination);
+
 
 #endif
