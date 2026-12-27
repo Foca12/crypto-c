@@ -229,4 +229,58 @@ bool aes256_cbc_decrypt(uint8_t* cipher, aes256_key key, uint8_t iv[state_bytes]
 }
 
 
+bool aes_ctr_basic_encrypt(uint8_t* plain, state_column key[], size_t n_keys, uint8_t iv[state_bytes], size_t message_size, uint8_t* destination) {
+  if (message_size == 0) return true;
+
+  memcpy(destination, plain, message_size);
+
+  // inizializes stream
+  state stream;
+  state ciphred_stream;
+  memcpy(stream, iv, state_bytes);
+
+  // iterates until state of end padding
+  for (size_t reached_start_state = 0; reached_start_state < message_size; reached_start_state += state_bytes) {
+    // creates ciphred stream
+    memcpy(ciphred_stream, stream, state_bytes);
+    aes_state_encrypt(ciphred_stream, key, n_keys);
+
+    // combines stream and plaintext
+    for (size_t i = 0; i < state_rows; i++) {
+      size_t linear_index = reached_start_state + i * 4;
+      for (size_t j = 0; j < state_rows && linear_index < message_size; j++) {
+        destination[linear_index] ^= ciphred_stream[i][j];
+        linear_index++;
+      }
+    }
+  
+    // increases counter
+    for (size_t i = state_bytes - 1; i >= 0; i--) {
+      stream[i >> 2][i & 3]++;
+      if (stream[i >> 2][i & 3] > 0) break;
+    }
+  }
+
+  return true;
+}
+bool aes128_ctr_encrypt(uint8_t* plain, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes128_key_total_keys, iv, size, destination);
+}
+bool aes192_ctr_encrypt(uint8_t* plain, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes192_key_total_keys, iv, size, destination);
+}
+bool aes256_ctr_encrypt(uint8_t* plain, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes256_key_total_keys, iv, size, destination);
+}
+
+bool aes128_ctr_decrypt(uint8_t* plain, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes128_key_total_keys, iv, size, destination);
+}
+bool aes192_ctr_decrypt(uint8_t* plain, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes192_key_total_keys, iv, size, destination);
+}
+bool aes256_ctr_decrypt(uint8_t* plain, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination) {
+  return aes_ctr_basic_encrypt(plain, key, aes256_key_total_keys, iv, size, destination);
+}
+
 #endif
