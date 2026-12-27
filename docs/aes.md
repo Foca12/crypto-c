@@ -1,12 +1,12 @@
 # Description
 
-This is an implementation of the AES algorithm written for educational purposes. It provides AES-128, AES-192, and AES-256 support in ECB mode.
+This is an implementation of the AES algorithm written for educational purposes. It provides AES-128, AES-192, and AES-256 support in ECB and CBC modes.
 
 ## Features
 
-- **AES-128**: ECB support for 128-bit encryption and decryption
-- **AES-192**: ECB support for 192-bit encryption and decryption
-- **AES-256**: ECB support for 256-bit encryption and decryption
+- **AES-128**: ECB and CBC support for 128-bit encryption and decryption
+- **AES-192**: ECB and CBC support for 192-bit encryption and decryption
+- **AES-256**: ECB and CBC support for 256-bit encryption and decryption
 - **Cryptographic Operations**:
   - `SubBytes` (nonlinear byte substitution)
   - `ShiftRows` (cyclic rotation of the last three rows)
@@ -14,7 +14,6 @@ This is an implementation of the AES algorithm written for educational purposes.
   - `AddRoundKey` (XOR with the round key)
 - **Key Expansion**: Automatic generation of round keys (11 round keys for AES-128, 13 for AES-192, 15 for AES-256)
 - **Encryption and Decryption**: Full support for both operations
-- **Minimal C API**: Fixed-size public entry points backed by a single parameterized core
 
 > Note: This project is educational. Do not use this code in production. See `SECURITY.md` for details.
 
@@ -50,6 +49,18 @@ bool aes192_ecb_decrypt(uint8_t* cipher, aes192_key key, size_t size, uint8_t* d
 bool aes256_ecb_decrypt(uint8_t* cipher, aes256_key key, size_t size, uint8_t* destination);
 ```
 
+## Multi-Size AES Encryption and Decryption in CBC Mode
+
+```c
+bool aes128_cbc_encrypt(uint8_t* plain, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes192_cbc_encrypt(uint8_t* plain, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes256_cbc_encrypt(uint8_t* plain, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+
+bool aes128_cbc_decrypt(uint8_t* cipher, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes192_cbc_decrypt(uint8_t* cipher, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes256_cbc_decrypt(uint8_t* cipher, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+```
+
 ## Usage
 
 First of all expand the key, then pass the buffer, key, buffer length, and output buffer to the matching entry point:
@@ -78,10 +89,7 @@ For more information: [NIST FIPS 197-upd1 AES Specification](https://doi.org)
 # Encryption Modes
 
 - **ECB (Electronic Codebook)**: Simple mode where each 128-bit block is encrypted independently. ⚠️ Leaks repeated plaintext patterns.
-
-# Current Development
-
-The next feature I plan to implement is multi-size CBC mode, followed by CTR mode.
+- **CBC (Cipher Block Chaining)**: Each block is XORed with the previous ciphertext block before encryption, providing better security properties.
 
 # Educational Note
 

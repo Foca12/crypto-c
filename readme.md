@@ -8,15 +8,15 @@ An educational C library library that implements different encryption algorithms
 
 ## Description
 
-This library is still in development. Currently, it provides an implementation of the encryption algorithm AES 128, 192 and 256 in ECB mode
+This library is still in development. Currently, it provides an implementation of the encryption algorithm AES 128, 192 and 256 in ECB and CBC modes
 
 ## Features
 
 ### AES
 
-- **AES-128**: ECB support for 128-bit encryption
-- **AES-192**: ECB support for 192-bit encryption
-- **AES-256**: ECB support for 256-bit encryption
+- **AES-128**: ECB and CBC support for 128-bit encryption
+- **AES-192**: ECB and CBC support for 192-bit encryption
+- **AES-256**: ECB and CBC support for 256-bit encryption
 - **Cryptographic Operations**:
   - SubBytes (byte substitution)
   - ShiftRows (row rotation)
@@ -53,13 +53,16 @@ crypto/
 │
 ├── examples/
 │   └── aes/                 # aes examples
-│   └── sha/                 # sha examples
 │
 ├── readme.md                # This readme
 ├── security.md              # Security disclaimer
 └── license                  # MIT License
 
 ```
+
+# Current Development
+
+The next feature I plan to implement is multi-size CTR mode.
 
 ## License
 
