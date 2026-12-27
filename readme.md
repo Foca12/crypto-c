@@ -62,7 +62,7 @@ crypto/
 
 # Current Development
 
-The next feature I plan to implement is multi-size CTR mode.
+The next feature I plan to implement is SHA 256 mode.
 
 ## License
 
