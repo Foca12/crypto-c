@@ -1,12 +1,12 @@
 # Description
 
-This is an implementation of the AES algorithm written for educational purposes. It provides AES-128, AES-192, and AES-256 support in ECB and CBC modes.
+This is an implementation of the AES algorithm written for educational purposes. It provides AES-128, AES-192, and AES-256 support in ECB, CBC and CTR modes.
 
 ## Features
 
-- **AES-128**: ECB and CBC support for 128-bit encryption and decryption
-- **AES-192**: ECB and CBC support for 192-bit encryption and decryption
-- **AES-256**: ECB and CBC support for 256-bit encryption and decryption
+- **AES-128**: ECB, CBC and CTR support for 128-bit encryption and decryption
+- **AES-192**: ECB, CBC and CTR support for 192-bit encryption and decryption
+- **AES-256**: ECB, CBC and CTR support for 256-bit encryption and decryption
 - **Cryptographic Operations**:
   - `SubBytes` (nonlinear byte substitution)
   - `ShiftRows` (cyclic rotation of the last three rows)
@@ -61,6 +61,20 @@ bool aes192_cbc_decrypt(uint8_t* cipher, aes192_key key, uint8_t iv[state_bytes]
 bool aes256_cbc_decrypt(uint8_t* cipher, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
 ```
 
+## Multi-Size AES Encryption and Decryption in CTR Mode
+
+```c
+bool aes128_ctr_encrypt(uint8_t* plain, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes192_ctr_encrypt(uint8_t* plain, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes256_ctr_encrypt(uint8_t* plain, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+
+bool aes128_ctr_decrypt(uint8_t* cipher, aes128_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes192_ctr_decrypt(uint8_t* cipher, aes192_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+bool aes256_ctr_decrypt(uint8_t* cipher, aes256_key key, uint8_t iv[state_bytes], size_t size, uint8_t* destination);
+```
+
+**Note: in AES CTR, encryption and decryption are the same function. In this library, both functions do the same thing and they are interchangable**
+
 ## Usage
 
 First of all expand the key, then pass the buffer, key, buffer length, and output buffer to the matching entry point:
@@ -90,6 +104,7 @@ For more information: [NIST FIPS 197-upd1 AES Specification](https://doi.org)
 
 - **ECB (Electronic Codebook)**: Simple mode where each 128-bit block is encrypted independently. ⚠️ Leaks repeated plaintext patterns.
 - **CBC (Cipher Block Chaining)**: Each block is XORed with the previous ciphertext block before encryption, providing better security properties.
+- **CTR (Counter)**: Turns the block cipher into a stream cipher. It encrypts a continuously incrementing counter and XORs the result with the plaintext. It does not require padding.
 
 # Educational Note
 
@@ -97,6 +112,6 @@ This code was written for educational purposes to help understand the details of
 
 ---
 
-See also `./SECURITY.md`
+See also `../SECURITY.md`
 
 **Made with ❤️ by Foca12**
