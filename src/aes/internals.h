@@ -1,5 +1,5 @@
-#ifndef internals
-#define internals
+#ifndef AES_INTERNALS
+#define AES_INTERNALS
 
 #include "..\..\include\aes.h"
 
