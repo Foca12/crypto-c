@@ -1,6 +1,6 @@
 # Crypto - Educational Encryption Library
 
-An educational C library library that implements different encryption algorithms from scratch.
+An educational C library that implements different encryption algorithms from scratch.
 
 **Created by:** Foca12
 **Creation date:** 2026  
